@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Люблю тебя</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--red:#e11d2e;--hot:#ff4d5e;--dark:#7a0c16;--text:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a}}
+:root[data-theme="dark"]{--bg:#0a0a0a}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at center,#240306 0%,var(--bg) 70%);color:var(--text);font-family:"Press Start 2P",ui-monospace,Menlo,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;overflow:hidden;text-align:center}
+h1{margin:0;font-size:clamp(20px,6vw,44px);line-height:1.4;color:var(--hot);text-shadow:0 0 12px var(--red),0 0 32px var(--red),4px 4px 0 var(--dark);animation:glow 2.4s ease-in-out infinite}
+h1 span{display:inline-block;opacity:0;transform:translateY(10px);animation:in .5s steps(4) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes glow{50%{text-shadow:0 0 20px var(--hot),0 0 48px var(--red),4px 4px 0 var(--dark)}}
+.scene{position:relative;width:min(280px,70vw)}
+svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+#cat{animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(4%)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#heart{position:absolute;left:50%;top:-8%;width:26%;margin-left:-13%;animation:beat .9s ease-in-out infinite;filter:drop-shadow(0 0 8px var(--red))}
+@keyframes beat{50%{transform:translateY(-8px) scale(1.2)}}
+.mini{position:absolute;bottom:60%;width:8%;opacity:0;animation:float 3.6s linear infinite}
+@keyframes float{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}
+p{margin:0;font-size:10px;color:#8a8a8a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}h1 span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<h1 id="t"></h1>
+<div class="scene">
+  <div id="heart"></div>
+  <div class="mini" style="left:8%;animation-delay:0s"></div>
+  <div class="mini" style="left:80%;animation-delay:1.2s"></div>
+  <div class="mini" style="left:45%;animation-delay:2.4s"></div>
+  <svg id="cat" viewBox="0 0 14 14"></svg>
+</div>
+<p>мяу ♥</p>
+<script>
+var C={R:"#e11d2e",D:"#7a0c16",B:"#0a0a0a",W:"#ffffff",P:"#ffb3bb"};
+var cat=[
+"..RR......RR..",
+"..RRR....RRR..",
+"..RRRRRRRRRR..",
+".RRRRRRRRRRRR.",
+".RRBBRRRRBBRR.",
+".RRBWRRRRBWRR.",
+".RRRRRPPRRRRR.",
+".RRRRRRRRRRRR.",
+"..RRRRRRRRRRD.",
+"..RRRRRRRRRRDD",
+"..RRRRRRRRRRRD",
+"..RRRRRRRRRRRD",
+"..RRR....RRR..",
+"..DDD....DDD.."];
+var s="";
+cat.forEach(function(r,y){for(var x=0;x<r.length;x++){var c=r[x];if(c==".")continue;
+var eye=(c=="B"||c=="W")?' class="eye"':'';
+s+='<rect'+eye+' x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+C[c]+'"/>';}});
+document.getElementById("cat").innerHTML=s;
+var h=["..RR.RR..","RRRRRRRRR","RRWRRRRRR","RRRRRRRRR",".RRRRRRR.","..RRRRR..","...RRR...","....R...."];
+function heart(){var o='<svg viewBox="0 0 9 8">';h.forEach(function(r,y){for(var x=0;x<r.length;x++){var c=r[x];if(c==".")continue;o+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+(c=="W"?"#ffd0d5":"#ff4d5e")+'"/>';}});return o+'</svg>';}
+var hs=heart();
+document.getElementById("heart").innerHTML=hs;
+document.querySelectorAll(".mini").forEach(function(e){e.innerHTML=hs;});
+var t=document.getElementById("t"),txt="люблю тебя",o="";
+for(var i=0;i<txt.length;i++){o+=txt[i]==" "?" ":'<span style="animation-delay:'+(0.3+i*0.18)+'s">'+txt[i]+'</span>';}
+t.innerHTML=o;
+</script>
+</body>
+</html>
